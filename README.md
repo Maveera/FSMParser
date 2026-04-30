@@ -35,6 +35,6 @@ No build step is required.
 
 ## Customization
 
-- Update content in `fortisiem_parser_site_6.html`
+- Update content in `index.html`
 - Update theme/layout in `styles.css`
 - Update logic and behavior in `script.js`
