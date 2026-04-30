@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FortiSIEM Parser 1.0 — Training Portal</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Syne:wght@400;600;700;800&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+<!-- PROGRESS BAR -->
+<div class="progress-bar"><div class="progress-fill" id="prog"></div></div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-logo"><div class="dot"></div>FortiSIEM Parser</div>
+  <button class="nav-toggle" id="navToggle" aria-label="Toggle menu" aria-expanded="false" aria-controls="navLinks">
+    <span></span><span></span><span></span>
+  </button>
+  <div class="nav-links" id="navLinks">
+    <a href="#overview">Overview</a>
+    <a href="#agenda">Agenda</a>
+    <a href="#objectives">Objectives</a>
+    <a href="#lab">Lab</a>
+    <a href="#practice">Practice</a>
+    <a href="#generator">Generator</a>
+    <a href="#delivery">Delivery</a>
+  </div>
+  <span class="nav-badge">Portal</span>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="top">
+  <div class="hero-grid">
+    <div class="hero-left">
+      <div class="hero-tag">Parser Training</div>
+      <h1><span class="hero-line hero-line-main">FortiSIEM</span><span class="hero-line hero-line-sub"><span>Parser</span> 1.0</span></h1>
+      <p class="hero-sub">
+        Learn to build custom parsers that extend FortiSIEM's integration capability to a wider range of devices and applications — from regex patterns to advanced JSON log parsing.
+      </p>
+      <div class="hero-stats reveal">
+        <div class="stat"><span class="stat-num">4h</span><span class="stat-label">Lecture</span></div>
+        <div class="stat"><span class="stat-num">6h</span><span class="stat-label">Lab</span></div>
+        <div class="stat"><span class="stat-num">10</span><span class="stat-label">Modules</span></div>
+        <div class="stat"><span class="stat-num">30+</span><span class="stat-label">Objectives</span></div>
+      </div>
+      <div class="hero-ctas reveal">
+        <a href="#lab" class="btn-primary">
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>
+          Open Parser Lab
+        </a>
+        <a href="#agenda" class="btn-outline">
+          View Curriculum
+        </a>
+      </div>
+    </div>
+    <aside class="dev-intro-card reveal">
+      <div class="dev-eyebrow">Developer Spotlight</div>
+      <h3>Maveera</h3>
+      <p>
+        Cybersecurity professional focused on ethical hacking, digital forensics, SIEM operations, and practical detection engineering.
+      </p>
+      <div class="dev-points">
+        <span>3+ years in security operations</span>
+        <span>SOC Analyst and Security Analyst experience</span>
+        <span>Hands-on with SIEM, threat hunting, and incident response</span>
+      </div>
+      <a class="dev-link" href="https://maveera.tech/" target="_blank" rel="noopener noreferrer">Visit maveera.tech</a>
+    </aside>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- OVERVIEW -->
+<section id="overview">
+  <span class="section-label">What You'll Learn</span>
+  <h2 class="section-title">Parser Fundamentals</h2>
+  <p class="section-desc">
+    FortiSIEM parsers are XML-based rule sets that recognize log sources, extract structured fields, and map them to normalized event types for correlation and alerting.
+  </p>
+  <div class="overview-grid reveal">
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M12 2a10 10 0 1 0 10 10A10 10 0 0 0 12 2Zm1 14H11V11h2Zm0-8H11V6h2Z"/></svg></div>
+      <h3>Device Recognition</h3>
+      <p>How FortiSIEM identifies the source device or application type from incoming log data using event format recognizers.</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M9.4 16.6 4.8 12l4.6-4.6L8 6l-6 6 6 6 1.4-1.4Zm5.2 0 4.6-4.6-4.6-4.6L16 6l6 6-6 6-1.4-1.4Z"/></svg></div>
+      <h3>Regex Patterns</h3>
+      <p>Build basic and advanced regular expressions. Use global and local patterns to match common string structures in event logs.</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2Z"/></svg></div>
+      <h3>Field Extraction</h3>
+      <p>Configure parsing instructions using <code>collectFieldsByRegex</code> and <code>setEventAttribute</code> to extract and map log data.</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2Zm-7 14-5-5 1.41-1.41L12 14.17l7.59-7.59L21 8l-9 9Z"/></svg></div>
+      <h3>Conditional Logic</h3>
+      <p>Implement switch-case and choose-when constructs to build flexible, conditional matching logic within your parsers.</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2Zm-2 14.5v-9l6 4.5-6 4.5Z"/></svg></div>
+      <h3>CMDB Integration</h3>
+      <p>Add, categorize, and query the CMDB for new parser events. Define custom event types for discovered devices.</p>
+    </div>
+    <div class="overview-card">
+      <div class="overview-icon"><svg viewBox="0 0 24 24"><path d="M19.35 10.04A7.49 7.49 0 0 0 12 4C9.11 4 6.6 5.64 5.35 8.04A5.994 5.994 0 0 0 0 14c0 3.31 2.69 6 6 6h13c2.76 0 5-2.24 5-5 0-2.64-2.05-4.78-4.65-4.96Z"/></svg></div>
+      <h3>Advanced Features</h3>
+      <p>Parse JSON logs, perform string manipulation, calculate severity from syslog priority, and support multi-language log sources.</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PARSER FLOW -->
+<section class="flow-section" id="flow">
+  <span class="section-label">How Parsers Work</span>
+  <h2 class="section-title">Parser Execution Flow</h2>
+  <p class="section-desc">Each log received by FortiSIEM goes through a defined pipeline before becoming a normalized event.</p>
+  <div class="flow-steps reveal">
+    <div class="flow-step">
+      <div class="flow-circle">📥</div>
+      <h4>Log Ingestion</h4>
+      <p>Raw syslog, CEF, LEEF, JSON or KV log arrives at the collector</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-circle">🔎</div>
+      <h4>Format Recognition</h4>
+      <p>Event Format Recognizer matches device/app type from log header patterns</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-circle">⚙</div>
+      <h4>Parser Selection</h4>
+      <p>FortiSIEM selects matching XML parser based on recognized device type</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-circle">🧩</div>
+      <h4>Field Extraction</h4>
+      <p>Regex patterns extract values; collectFieldsByRegex maps them to attributes</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-circle">🗂</div>
+      <h4>Event Mapping</h4>
+      <p>Device type and log info mapped to normalized FortiSIEM event type</p>
+    </div>
+    <div class="flow-step">
+      <div class="flow-circle">✅</div>
+      <h4>CMDB Storage</h4>
+      <p>Normalized event stored, correlated, and available for rules and reports</p>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PREREQUISITES -->
+<section class="prereq-section" id="prereqs">
+  <span class="section-label">Before You Begin</span>
+  <h2 class="section-title">Prerequisites</h2>
+  <p class="section-desc">Complete these NSE certifications or have equivalent hands-on experience before attending the parser course.</p>
+  <div class="prereq-grid reveal">
+    <div class="prereq-card">
+      <h3>Required Courses</h3>
+      <div class="prereq-item">NSE 4 FortiGate Security — firewall policy, traffic inspection, threat profiles</div>
+      <div class="prereq-item">NSE 4 FortiGate Infrastructure — routing, HA, SD-WAN, VPN fundamentals</div>
+      <div class="prereq-item">NSE 5 FortiSIEM — event management, correlation rules, CMDB navigation</div>
+    </div>
+    <div class="prereq-card">
+      <h3>Recommended Skills</h3>
+      <div class="prereq-item">Regular Expressions — pattern matching, capture groups, lookaheads/lookbehinds</div>
+      <div class="prereq-item">Scripting / Programming — familiarity with any scripting language helpful</div>
+      <div class="prereq-item">Log Formats — experience reading Syslog, CEF, LEEF, JSON, or KV log output</div>
+      <div class="prereq-item">XML Syntax — basic understanding of XML structure for parser editing</div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- AGENDA -->
+<section id="agenda">
+  <span class="section-label">Course Curriculum</span>
+  <h2 class="section-title">10-Module Agenda</h2>
+  <p class="section-desc">Structured across 2 days: 4 hours of lecture and 6 hours of hands-on lab exercises.</p>
+  <div class="agenda-grid reveal">
+    <div class="agenda-item">
+      <span class="agenda-num">01</span>
+      <div class="agenda-content">
+        <h4>Introduction</h4>
+        <p>Parser overview, terminology, steps to create a parser, and how FortiSIEM selects parsers for incoming logs.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">02</span>
+      <div class="agenda-content">
+        <h4>Regular Expressions</h4>
+        <p>Basic and advanced regex patterns, global vs local patterns, regex validation tools, and common string matching strategies.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">03</span>
+      <div class="agenda-content">
+        <h4>Event Format Recognizers</h4>
+        <p>Creating recognizers that identify device types and log formats for parser selection routing.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">04</span>
+      <div class="agenda-content">
+        <h4>Parsing Instructions</h4>
+        <p>Configure collectFieldsByRegex and setEventAttribute to extract and normalize log fields into event attributes.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">05</span>
+      <div class="agenda-content">
+        <h4>Switch-Case Constructs</h4>
+        <p>Multi-branch conditional logic for handling variable log structures from the same device type.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">06</span>
+      <div class="agenda-content">
+        <h4>Custom CMDB Event Types</h4>
+        <p>Adding new event categories, querying CMDB, date/time normalization from varied log timestamp formats.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">07</span>
+      <div class="agenda-content">
+        <h4>Choose-When Constructs</h4>
+        <p>Alternative conditional approach for matching fields to values and applying different extraction rules per branch.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">08</span>
+      <div class="agenda-content">
+        <h4>Key Value Pair Logs</h4>
+        <p>Parsers for KV-formatted logs — extracting structured data from key=value pairs automatically.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">09</span>
+      <div class="agenda-content">
+        <h4>Value List Logs</h4>
+        <p>Handling delimiter-separated and positional field formats with ordered list parsing patterns.</p>
+      </div>
+    </div>
+    <div class="agenda-item">
+      <span class="agenda-num">10</span>
+      <div class="agenda-content">
+        <h4>Advanced Features</h4>
+        <p>JSON log parsing, string manipulation, severity calculation from syslog priority, and multi-language log support.</p>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- OBJECTIVES -->
+<section class="objectives-section" id="objectives">
+  <span class="section-label">Learning Outcomes</span>
+  <h2 class="section-title">Course Objectives</h2>
+  <p class="section-desc">After completing this course you will be able to achieve the following outcomes in a production FortiSIEM environment.</p>
+  <div class="objectives-grid reveal">
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path d="M1.5 5l2.5 2.5 4.5-4.5"/><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Examine how FortiSIEM determines which parsers to use</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Review parser terminology and steps to create a parser</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Identify different log types and structures</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Review basic and advanced regex patterns</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Use tools for regex validation and development</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Identify appropriate uses of global and local patterns</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Define local and global patterns</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Identify common string patterns in event logs</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Create event format recognizers</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Configure parsing instructions to extract and map data</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Build collectFieldsByRegex functions</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Build setEventAttribute functions</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Add comments to parser code</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Build conditional matching logic capabilities in parsers</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Parse and normalize date and time from logs</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Add, categorize, and query CMDB for new parser events</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Create parsers for various log types</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Manipulate extracted strings from logs</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Perform calculations on variables or attributes</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Calculate event severity with syslog priority values</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Use advanced functions to parse JSON logs</div>
+    <div class="objective-item"><div class="obj-check"><svg viewBox="0 0 10 10"><path fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" d="M1.5 5l2.5 2.5 4.5-4.5"/></svg></div>Enable FortiSIEM support for logs in other languages</div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- INTERACTIVE LAB -->
+<section class="lab-section" id="lab">
+  <span class="section-label">Interactive Reference</span>
+  <h2 class="section-title">Parser Lab</h2>
+  <p class="section-desc">Explore real parser XML examples, test regex patterns, and study log format structures covered in the course.</p>
+
+  <div class="lab-container reveal">
+    <div class="lab-tabs">
+      <div class="lab-tab active" onclick="switchTab('xml')">XML Parser</div>
+      <div class="lab-tab" onclick="switchTab('regex')">Regex Tester</div>
+      <div class="lab-tab" onclick="switchTab('formats')">Log Formats</div>
+      <div class="lab-tab" onclick="switchTab('kv')">KV Parser</div>
+      <div class="lab-tab" onclick="switchTab('json')">JSON Parser</div>
+    </div>
+    <div class="lab-content">
+
+      <!-- XML TAB -->
+      <div class="lab-pane active" id="tab-xml">
+        <h3>Complete Parser XML Structure</h3>
+        <p>A FortiSIEM parser consists of an event format recognizer section followed by parsing instruction blocks. Below is a full working example for a custom firewall log source.</p>
+        <div class="code-editor">
+          <div class="code-header">
+            <span class="code-lang">XML — FortiSIEM Custom Parser</span>
+            <button class="code-copy" onclick="copyCode('xmlcode')">Copy</button>
+          </div>
+          <div class="code-body" id="xmlcode"><span class="cm">&lt;!-- FortiSIEM Custom Parser: CustomFirewall v1.0 --&gt;</span>
+<span class="tag">&lt;eventFormatRecognizer&gt;</span>
+  <span class="tag">&lt;![CDATA[</span><span class="str">CustomFirewall</span><span class="tag">]]&gt;</span>
+<span class="tag">&lt;/eventFormatRecognizer&gt;</span>
+
+<span class="tag">&lt;deviceType&gt;</span>
+  <span class="attr">vendor</span>="<span class="str">CustomVendor</span>" 
+  <span class="attr">model</span>="<span class="str">CustomFirewall</span>" 
+  <span class="attr">version</span>="<span class="str">ANY</span>"
+<span class="tag">&lt;/deviceType&gt;</span>
+
+<span class="tag">&lt;parserList&gt;</span>
+<span class="hl">  <span class="tag">&lt;parser&gt;</span>
+    <span class="tag">&lt;name&gt;</span>CustomFirewall-Allow<span class="tag">&lt;/name&gt;</span>
+    <span class="tag">&lt;eventType&gt;</span>CustomFirewall-Traffic-Allow<span class="tag">&lt;/eventType&gt;</span></span>
+
+    <span class="cm">    &lt;!-- Step 1: Match the log format --&gt;</span>
+    <span class="tag">&lt;patternDefinitions&gt;</span>
+      <span class="tag">&lt;pattern&gt;</span>
+        <span class="attr">name</span>="<span class="str">SRC_IP</span>"
+        <span class="attr">value</span>="<span class="str">(?P&lt;srcIpAddr&gt;\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})</span>"
+      <span class="tag">/&gt;</span>
+      <span class="tag">&lt;pattern&gt;</span>
+        <span class="attr">name</span>="<span class="str">DST_IP</span>"
+        <span class="attr">value</span>="<span class="str">(?P&lt;destIpAddr&gt;\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})</span>"
+      <span class="tag">/&gt;</span>
+      <span class="tag">&lt;pattern&gt;</span>
+        <span class="attr">name</span>="<span class="str">PORT</span>"
+        <span class="attr">value</span>="<span class="str">(?P&lt;destIpPort&gt;\d{1,5})</span>"
+      <span class="tag">/&gt;</span>
+    <span class="tag">&lt;/patternDefinitions&gt;</span>
+
+    <span class="cm">    &lt;!-- Step 2: Extract fields --&gt;</span>
+    <span class="tag">&lt;parsingInstructions&gt;</span>
+      <span class="fn">collectFieldsByRegex</span>(
+        <span class="attr">src</span>="<span class="val">$_rawmsg</span>",
+        <span class="attr">format</span>="<span class="str">ALLOW src=$SRC_IP dst=$DST_IP dport=$PORT</span>"
+      )
+      <span class="fn">setEventAttribute</span>(
+        <span class="attr">attr</span>="<span class="val">eventSeverity</span>",
+        <span class="attr">value</span>="<span class="val">1</span>"
+      )
+    <span class="tag">&lt;/parsingInstructions&gt;</span>
+  <span class="tag">&lt;/parser&gt;</span>
+<span class="tag">&lt;/parserList&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- REGEX TAB -->
+      <div class="lab-pane" id="tab-regex">
+        <h3>Live Regex Pattern Tester</h3>
+        <p>Test regular expressions against sample log lines — the same patterns you will build in the FortiSIEM parser XML. Named capture groups (used in FortiSIEM) are highlighted in results.</p>
+        <div class="regex-tester">
+          <div class="tester-row">
+            <div class="tester-field" style="flex:2">
+              <label>Pattern</label>
+              <input type="text" id="rx-pattern" placeholder="(?P&lt;srcIpAddr&gt;\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})" value="(?P&lt;srcIpAddr&gt;\d{1,3}\.\d{1,3}\.\d{1,3}\.\d{1,3})">
+            </div>
+            <div class="tester-field" style="flex:2">
+              <label>Test Log Line</label>
+              <textarea id="rx-log" rows="4" placeholder="Paste one or multiple log lines here...">ALLOW src=10.0.0.1 dst=8.8.8.8 dport=443</textarea>
+            </div>
+            <button class="tester-btn" onclick="testRegex()">Test ▸</button>
+          </div>
+          <div class="tester-field" style="margin-bottom:1rem">
+            <label>Result</label>
+            <div class="tester-result" id="rx-result">Click "Test" to run the pattern against the log line.</div>
+          </div>
+          <div style="display:flex;gap:0.75rem;flex-wrap:wrap">
+            <button class="code-copy" onclick="loadSnippet('ip')">IP Address</button>
+            <button class="code-copy" onclick="loadSnippet('mac')">MAC Address</button>
+            <button class="code-copy" onclick="loadSnippet('ts')">Timestamp</button>
+            <button class="code-copy" onclick="loadSnippet('kv')">Key=Value</button>
+            <button class="code-copy" onclick="loadSnippet('sev')">Syslog Priority</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- FORMATS TAB -->
+      <div class="lab-pane" id="tab-formats">
+        <h3>Supported Log Formats</h3>
+        <p>FortiSIEM parsers handle all major log formats. Each format requires a different parsing approach — recognized in Module 3 and parsed in Modules 4–10.</p>
+        <div class="format-grid">
+          <div class="format-card">
+            <div class="format-icon">📋</div>
+            <div class="format-name">Syslog (RFC 3164)</div>
+            <div class="format-desc">Standard UNIX syslog with PRI, header, and message fields</div>
+            <span class="format-badge">Module 4</span>
+          </div>
+          <div class="format-card">
+            <div class="format-icon">🔷</div>
+            <div class="format-name">CEF</div>
+            <div class="format-desc">Common Event Format — ArcSight standard with pipe-delimited header</div>
+            <span class="format-badge">Module 4</span>
+          </div>
+          <div class="format-card">
+            <div class="format-icon">🔶</div>
+            <div class="format-name">LEEF</div>
+            <div class="format-desc">Log Event Extended Format — IBM QRadar standard</div>
+            <span class="format-badge">Module 4</span>
+          </div>
+          <div class="format-card">
+            <div class="format-icon">🟣</div>
+            <div class="format-name">JSON</div>
+            <div class="format-desc">Structured JSON logs — parsed with advanced JSON functions</div>
+            <span class="format-badge">Module 10</span>
+          </div>
+          <div class="format-card">
+            <div class="format-icon">🟡</div>
+            <div class="format-name">Key=Value</div>
+            <div class="format-desc">Unordered key=value pairs, Fortinet native format</div>
+            <span class="format-badge">Module 8</span>
+          </div>
+          <div class="format-card">
+            <div class="format-icon">🟢</div>
+            <div class="format-name">Value List</div>
+            <div class="format-desc">Delimiter-separated positional fields (CSV-style)</div>
+            <span class="format-badge">Module 9</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- KV TAB -->
+      <div class="lab-pane" id="tab-kv">
+        <h3>Key=Value Parser Example</h3>
+        <p>Module 8 covers key=value pair logs — the format used natively by FortiGate, FortiProxy, and many other Fortinet products. KV parsers use built-in split functions instead of complex regex.</p>
+        <div class="code-editor">
+          <div class="code-header"><span class="code-lang">XML — KV Parser</span><button class="code-copy" onclick="copyCode('kvcode')">Copy</button></div>
+          <div class="code-body" id="kvcode"><span class="cm">&lt;!-- Input log: type=traffic subtype=forward srcip=192.168.1.5 dstip=8.8.8.8 --&gt;</span>
+
+<span class="tag">&lt;parsingInstructions&gt;</span>
+
+  <span class="cm">  &lt;!-- Extract all key=value pairs in one call --&gt;</span>
+  <span class="fn">collectFieldsByKeyValuePairs</span>(
+    <span class="attr">src</span>="<span class="val">$_rawmsg</span>",
+    <span class="attr">kvDelimiter</span>="<span class="str">=</span>",
+    <span class="attr">pairDelimiter</span>="<span class="str"> </span>"
+  )
+
+  <span class="cm">  &lt;!-- Map extracted KV fields to event attributes --&gt;</span>
+  <span class="fn">setEventAttribute</span>(
+    <span class="attr">attr</span>="<span class="val">srcIpAddr</span>",
+    <span class="attr">value</span>="<span class="val">$srcip</span>"
+  )
+  <span class="fn">setEventAttribute</span>(
+    <span class="attr">attr</span>="<span class="val">destIpAddr</span>",
+    <span class="attr">value</span>="<span class="val">$dstip</span>"
+  )
+
+  <span class="cm">  &lt;!-- Conditional switch on log subtype --&gt;</span>
+  <span class="kw">switch</span> (<span class="val">$subtype</span>) {
+    <span class="kw">case</span> "<span class="str">forward</span>":
+      <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventType</span>", <span class="attr">value</span>="<span class="val">FGT-Traffic-Forward</span>")
+    <span class="kw">case</span> "<span class="str">local</span>":
+      <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventType</span>", <span class="attr">value</span>="<span class="val">FGT-Traffic-Local</span>")
+    <span class="kw">default</span>:
+      <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventType</span>", <span class="attr">value</span>="<span class="val">FGT-Traffic-Unknown</span>")
+  }
+
+<span class="tag">&lt;/parsingInstructions&gt;</span></div>
+        </div>
+      </div>
+
+      <!-- JSON TAB -->
+      <div class="lab-pane" id="tab-json">
+        <h3>JSON Log Parser — Advanced Features (Module 10)</h3>
+        <p>Advanced parsers use built-in JSON functions to extract nested fields without regex. This approach is covered in the final module and is critical for modern cloud and API log sources.</p>
+        <div class="code-editor">
+          <div class="code-header"><span class="code-lang">XML — JSON Parser</span><button class="code-copy" onclick="copyCode('jsoncode')">Copy</button></div>
+          <div class="code-body" id="jsoncode"><span class="cm">&lt;!-- Input: {"event":{"src":"10.1.1.5","dst":"1.2.3.4","action":"BLOCK","severity":5}} --&gt;</span>
+
+<span class="tag">&lt;parsingInstructions&gt;</span>
+
+  <span class="cm">  &lt;!-- Parse entire JSON body into attribute namespace --&gt;</span>
+  <span class="fn">jsonParsed</span> = <span class="fn">parseJson</span>(<span class="val">$_rawmsg</span>)
+
+  <span class="cm">  &lt;!-- Extract nested fields using dot notation --&gt;</span>
+  <span class="fn">setEventAttribute</span>(
+    <span class="attr">attr</span>="<span class="val">srcIpAddr</span>",
+    <span class="attr">value</span>="<span class="val">$jsonParsed.event.src</span>"
+  )
+  <span class="fn">setEventAttribute</span>(
+    <span class="attr">attr</span>="<span class="val">destIpAddr</span>",
+    <span class="attr">value</span>="<span class="val">$jsonParsed.event.dst</span>"
+  )
+
+  <span class="cm">  &lt;!-- Calculate severity from numeric field --&gt;</span>
+  <span class="val">$sev</span> = <span class="fn">multiply</span>(<span class="val">$jsonParsed.event.severity</span>, "<span class="str">10</span>")
+  <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventSeverity</span>", <span class="attr">value</span>="<span class="val">$sev</span>")
+
+  <span class="cm">  &lt;!-- Choose-when construct for action mapping --&gt;</span>
+  <span class="kw">choose</span> {
+    <span class="kw">when</span> (<span class="val">$jsonParsed.event.action</span> == "<span class="str">BLOCK</span>") {
+      <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventType</span>", <span class="attr">value</span>="<span class="val">CloudFW-Traffic-Block</span>")
+    }
+    <span class="kw">when</span> (<span class="val">$jsonParsed.event.action</span> == "<span class="str">ALLOW</span>") {
+      <span class="fn">setEventAttribute</span>(<span class="attr">attr</span>="<span class="val">eventType</span>", <span class="attr">value</span>="<span class="val">CloudFW-Traffic-Allow</span>")
+    }
+  }
+
+<span class="tag">&lt;/parsingInstructions&gt;</span></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- DELIVERY -->
+<section class="delivery-section" id="delivery">
+  <span class="section-label">How to Enroll</span>
+  <h2 class="section-title">Delivery Options</h2>
+  <p class="section-desc">Choose between instructor-led training for interactive learning, or self-paced study through the Fortinet Training Institute library.</p>
+  <div class="delivery-grid reveal">
+    <div class="delivery-card featured">
+      <span class="delivery-tag">Instructor-Led</span>
+      <h3>Live Training</h3>
+      <p>Standard NSE content delivered in person onsite, or live online using a virtual classroom application. Available as public scheduled classes or private onsite delivery (minimum quantities apply).</p>
+      <span class="sku">SKU: FT-FSM-PSR</span>
+      <div class="isc-info">
+        <h4>(ISC)² CPE Credits</h4>
+        <div class="isc-row"><span>Training hours</span><span>4 CPE</span></div>
+        <div class="isc-row"><span>Lab hours</span><span>6 CPE</span></div>
+        <div class="isc-row"><span>CISSP Domain</span><span>Security Ops</span></div>
+      </div>
+    </div>
+    <div class="delivery-card">
+      <span class="delivery-tag">Self-Paced</span>
+      <h3>Online Training</h3>
+      <p>Online training videos and resources through the Fortinet Training Institute library, free of charge. On-demand lab access with interactive, hands-on activities available via purchase order through Fortinet Resellers or Authorized Training Partners.</p>
+      <span class="sku">Lab SKU: FT-FSM-PSR-LAB</span>
+      <div class="isc-info">
+        <h4>Access Details</h4>
+        <div class="isc-row"><span>Video content</span><span>Free</span></div>
+        <div class="isc-row"><span>Lab access</span><span>PO via reseller</span></div>
+        <div class="isc-row"><span>Certification</span><span>None (this course)</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+<hr class="divider">
+
+<!-- PRACTICE SESSION -->
+<hr class="divider">
+<section class="practice-section" id="practice">
+  <span class="section-label">Hands-On Practice</span>
+  <h2 class="section-title">Practice Session</h2>
+  <p class="section-desc">Test your FortiSIEM parser knowledge across all 10 modules. Questions cover regex, XML structure, field extraction, conditional logic, and log format recognition.</p>
+
+  <div class="quiz-arena reveal visible">
+    <div class="quiz-header">
+      <div class="quiz-header-left">
+        <div class="quiz-title">Parser Knowledge Check</div>
+        <div class="quiz-meta" id="qmeta">Module 2 — Regular Expressions</div>
+      </div>
+      <div class="quiz-score-bar">
+        <span class="score-label">Score</span>
+        <span class="score-val" id="scoreVal">0 / 0</span>
+      </div>
+    </div>
+    <div class="quiz-body">
+      <div class="module-tabs" id="modTabs"></div>
+      <div class="progress-track"><div class="progress-track-fill" id="qProgress" style="width:0%"></div></div>
+      <div id="questionArea"></div>
+      <div class="quiz-actions">
+        <button class="btn-check" id="checkBtn" onclick="checkAnswer()">Check Answer</button>
+        <button class="btn-reset" onclick="resetQuiz()">Reset All</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- PARSER GENERATOR -->
+<hr class="divider">
+<section class="generator-section" id="generator">
+  <span class="section-label">AI-Powered Tool</span>
+  <h2 class="section-title">FortiSIEM Parser Generator</h2>
+  <p class="section-desc">Paste any raw log line — choose your AI provider, enter your API key, and get a complete production-ready FortiSIEM XML parser instantly.</p>
+
+  <!-- API KEY MANAGER -->
+  <div class="apikey-bar reveal">
+    <div class="apikey-provider-tabs">
+      <div class="apikey-tab active" data-provider="claude" onclick="switchProvider('claude')">
+        <span class="provider-dot" style="background:#c0392b"></span> Claude
+      </div>
+      <div class="apikey-tab" data-provider="openai" onclick="switchProvider('openai')">
+        <span class="provider-dot" style="background:#10a37f"></span> ChatGPT
+      </div>
+      <div class="apikey-tab" data-provider="gemini" onclick="switchProvider('gemini')">
+        <span class="provider-dot" style="background:#4285f4"></span> Gemini
+      </div>
+    </div>
+    <div class="apikey-inputs">
+
+      <div class="apikey-row" id="key-row-claude">
+        <div class="apikey-field">
+          <label class="gen-label">Anthropic API Key</label>
+          <div class="apikey-input-wrap">
+            <input type="password" id="key-claude" class="apikey-input" placeholder="sk-ant-api03-…" autocomplete="off">
+            <button class="apikey-toggle" onclick="toggleKey('claude')" title="Show/hide"></button>
+            <button class="apikey-save" onclick="saveKey('claude')">Save</button>
+            <button class="apikey-clear" id="clear-btn-claude" onclick="clearKey('claude')" style="display:none" title="Clear saved key">✕</button>
+          </div>
+        </div>
+        <div class="apikey-model-field">
+          <label class="gen-label">Model</label>
+          <select class="gen-select" id="model-claude">
+            <option value="claude-sonnet-4-20250514">claude-sonnet-4 (recommended)</option>
+            <option value="claude-opus-4-5-20251101">claude-opus-4.5</option>
+            <option value="claude-haiku-4-5-20251001">claude-haiku-4.5 (fast)</option>
+          </select>
+        </div>
+        <div class="apikey-status" id="keystatus-claude"></div>
+      </div>
+
+      <div class="apikey-row" id="key-row-openai" style="display:none">
+        <div class="apikey-field">
+          <label class="gen-label">OpenAI API Key</label>
+          <div class="apikey-input-wrap">
+            <input type="password" id="key-openai" class="apikey-input" placeholder="sk-proj-…" autocomplete="off">
+            <button class="apikey-toggle" onclick="toggleKey('openai')" title="Show/hide"></button>
+            <button class="apikey-save" onclick="saveKey('openai')">Save</button>
+            <button class="apikey-clear" id="clear-btn-openai" onclick="clearKey('openai')" style="display:none" title="Clear saved key">✕</button>
+          </div>
+        </div>
+        <div class="apikey-model-field">
+          <label class="gen-label">Model</label>
+          <select class="gen-select" id="model-openai">
+            <option value="gpt-4o">GPT-4o (recommended)</option>
+            <option value="gpt-4o-mini">GPT-4o mini (fast)</option>
+            <option value="gpt-4-turbo">GPT-4 Turbo</option>
+          </select>
+        </div>
+        <div class="apikey-status" id="keystatus-openai"></div>
+      </div>
+
+      <div class="apikey-row" id="key-row-gemini" style="display:none">
+        <div class="apikey-field">
+          <label class="gen-label">Google Gemini API Key</label>
+          <div class="apikey-input-wrap">
+            <input type="password" id="key-gemini" class="apikey-input" placeholder="AIzaSy…" autocomplete="off">
+            <button class="apikey-toggle" onclick="toggleKey('gemini')" title="Show/hide"></button>
+            <button class="apikey-save" onclick="saveKey('gemini')">Save</button>
+            <button class="apikey-clear" id="clear-btn-gemini" onclick="clearKey('gemini')" style="display:none" title="Clear saved key">✕</button>
+          </div>
+        </div>
+        <div class="apikey-model-field">
+          <label class="gen-label">Model</label>
+          <select class="gen-select" id="model-gemini">
+
+            <optgroup label="★ Primary — Recommended for Parser Gen">
+              <option value="gemini-3.1-flash-lite-preview">Gemini 3.1 Flash Lite Preview </option>
+              <option value="gemini-3-flash-preview">Gemini 3 Flash Preview</option>
+              <option value="gemini-3.1-pro-preview">Gemini 3.1 Pro Preview</option>
+              <option value="gemini-3-pro-preview">Gemini 3 Pro Preview</option>
+              <option value="gemini-2.5-flash">Gemini 2.5 Flash</option>
+              <option value="gemini-2.5-flash-lite">Gemini 2.5 Flash Lite</option>
+              <option value="gemini-2.5-pro">Gemini 2.5 Pro</option>
+            </optgroup>
+
+            <optgroup label="── Latest Aliases">
+              <option value="gemini-flash-latest">Gemini Flash (latest)</option>
+              <option value="gemini-flash-lite-latest">Gemini Flash Lite (latest)</option>
+              <option value="gemini-pro-latest">Gemini Pro (latest)</option>
+            </optgroup>
+
+            <optgroup label="── Gemini 3.1">
+              <option value="gemini-3.1-pro-preview-customtools">Gemini 3.1 Pro Preview (Custom Tools)</option>
+              <option value="gemini-3.1-flash-image-preview">Gemini 3.1 Flash Image Preview</option>
+              <option value="gemini-3.1-flash-tts-preview">Gemini 3.1 Flash TTS Preview</option>
+            </optgroup>
+
+            <optgroup label="── Gemini 3">
+              <option value="gemini-3-pro-image-preview">Gemini 3 Pro Image Preview</option>
+            </optgroup>
+
+            <optgroup label="── Gemini 2.5">
+              <option value="gemini-2.5-flash-preview-05-20">Gemini 2.5 Flash Preview (05-20)</option>
+              <option value="gemini-2.5-pro-preview-05-06">Gemini 2.5 Pro Preview (05-06)</option>
+              <option value="gemini-2.5-flash-image">Gemini 2.5 Flash Image</option>
+              <option value="gemini-2.5-flash-lite-preview">Gemini 2.5 Flash Lite Preview</option>
+              <option value="gemini-2.5-flash-preview-tts">Gemini 2.5 Flash TTS</option>
+              <option value="gemini-2.5-pro-preview-tts">Gemini 2.5 Pro TTS</option>
+              <option value="gemini-2.5-computer-use-preview-10-2025">Gemini 2.5 Computer Use Preview</option>
+            </optgroup>
+
+            <optgroup label="── Gemini 2.0">
+              <option value="gemini-2.0-flash">Gemini 2.0 Flash</option>
+              <option value="gemini-2.0-flash-001">Gemini 2.0 Flash 001</option>
+              <option value="gemini-2.0-flash-lite">Gemini 2.0 Flash Lite</option>
+              <option value="gemini-2.0-flash-lite-001">Gemini 2.0 Flash Lite 001</option>
+            </optgroup>
+
+            <optgroup label="── Gemma 3">
+              <option value="gemma-3-1b-it">Gemma 3 1B</option>
+              <option value="gemma-3-4b-it">Gemma 3 4B</option>
+              <option value="gemma-3-12b-it">Gemma 3 12B</option>
+              <option value="gemma-3-27b-it">Gemma 3 27B</option>
+              <option value="gemma-3-2b-it">Gemma 3 2B</option>
+              <option value="gemma-3n-e2b-it">Gemma 3n E2B</option>
+              <option value="gemma-3n-e4b-it">Gemma 3n E4B</option>
+            </optgroup>
+
+            <optgroup label="── Gemma 4">
+              <option value="gemma-4-26b-a4b-it">Gemma 4 26B A4B</option>
+              <option value="gemma-4-26b-it">Gemma 4 26B</option>
+              <option value="gemma-4-31b-it">Gemma 4 31B</option>
+            </optgroup>
+
+            <optgroup label="── Deep Research">
+              <option value="deep-research-max-preview-04-2026">Deep Research Max Preview (04-2026)</option>
+              <option value="deep-research-pro-preview-12-2025">Deep Research Pro Preview (12-2025)</option>
+              <option value="deep-research-preview-04-2026">Deep Research Preview (04-2026)</option>
+            </optgroup>
+
+            <optgroup label="── Specialized / Experimental">
+              <option value="nano-banana-pro-preview">Nano Banana Pro Preview</option>
+              <option value="lyria-3-pro-preview">Lyria 3 Pro Preview</option>
+              <option value="lyria-3-clip-preview">Lyria 3 Clip Preview</option>
+              <option value="gemini-robotics-er-1.6-preview">Gemini Robotics ER 1.6 Preview</option>
+              <option value="gemini-robotics-er-1.5-preview">Gemini Robotics ER 1.5 Preview</option>
+            </optgroup>
+
+            <optgroup label="── Image Generation">
+              <option value="imagen-4.0-generate-preview-05-20">Imagen 4 Generate</option>
+              <option value="imagen-4.0-ultra-generate-preview-05-20">Imagen 4 Ultra Generate</option>
+              <option value="imagen-4.0-fast-generate-preview-05-20">Imagen 4 Fast Generate</option>
+            </optgroup>
+
+          </select>
+        </div>
+        <div class="apikey-status" id="keystatus-gemini"></div>
+      </div>
+
+    </div>
+    <div class="apikey-note">
+      🔒 Keys are saved to <strong>browser localStorage</strong> — they persist across page refreshes automatically.
+      Click <strong>✕</strong> next to any key to clear it from storage.
+      Keys are only sent to the selected provider's API endpoint. &nbsp;|&nbsp;
+      Get keys: <a href="https://console.anthropic.com" target="_blank">Anthropic</a> ·
+      <a href="https://platform.openai.com/api-keys" target="_blank">OpenAI</a> ·
+      <a href="https://aistudio.google.com/app/apikey" target="_blank">Google AI Studio</a>
+    </div>
+  </div>
+
+  <div class="gen-container reveal">
+    <!-- LEFT: INPUT -->
+    <div class="gen-panel">
+      <div class="gen-panel-header">
+        <div>
+          <div class="gen-panel-title">Raw Log Input</div>
+          <div class="gen-panel-sub">Paste your log — any format</div>
+        </div>
+        <div class="active-provider-badge" id="activeBadge">
+          <span class="provider-dot" style="background:#c0392b"></span>
+          <span id="activeBadgeText">Claude</span>
+        </div>
+      </div>
+      <div class="gen-panel-body">
+        <div class="gen-field">
+          <label class="gen-label">Sample Log Lines (paste 1–5 for best results)</label>
+          <textarea class="gen-textarea" id="rawLogInput" rows="6" placeholder="Paste raw log here, e.g.:&#10;&lt;134&gt;Apr 10 14:22:07 fw01 kernel: DENY src=192.168.1.5 dst=8.8.8.8 dport=443 proto=TCP&#10;&#10;or&#10;&#10;date=2024-04-10 time=14:22:07 devname=FGT60F type=traffic subtype=forward action=accept srcip=10.0.0.5 dstip=1.1.1.1&#10;&#10;or&#10;&#10;{&quot;timestamp&quot;:&quot;2024-04-10T14:22:07Z&quot;,&quot;src&quot;:&quot;10.1.1.5&quot;,&quot;action&quot;:&quot;BLOCK&quot;}"></textarea>
+        </div>
+
+        <div class="gen-field">
+          <label class="gen-label">Quick Sample Logs</label>
+          <div class="gen-samples">
+            <span class="gen-sample" onclick="loadSample('syslog')">Syslog RFC3164</span>
+            <span class="gen-sample" onclick="loadSample('fortigate')">FortiGate KV</span>
+            <span class="gen-sample" onclick="loadSample('cef')">CEF Format</span>
+            <span class="gen-sample" onclick="loadSample('json')">JSON Log</span>
+            <span class="gen-sample" onclick="loadSample('leef')">LEEF Format</span>
+            <span class="gen-sample" onclick="loadSample('palo')">Palo Alto</span>
+            <span class="gen-sample" onclick="loadSample('cisco')">Cisco ASA</span>
+            <span class="gen-sample" onclick="loadSample('winev')">Windows Event</span>
+          </div>
+        </div>
+
+        <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem">
+          <div class="gen-field">
+            <label class="gen-label">Vendor / Device Name (optional)</label>
+            <input type="text" class="fill-input" id="vendorInput" placeholder="e.g. Fortinet, Cisco, Palo Alto">
+          </div>
+          <div class="gen-field">
+            <label class="gen-label">Log Format Hint</label>
+            <select class="gen-select" id="fmtHint">
+              <option value="auto">Auto-detect</option>
+              <option value="syslog">Syslog (RFC 3164 / 5424)</option>
+              <option value="kv">Key=Value Pairs</option>
+              <option value="cef">CEF (Common Event Format)</option>
+              <option value="leef">LEEF (IBM QRadar)</option>
+              <option value="json">JSON</option>
+              <option value="csv">CSV / Value List</option>
+              <option value="custom">Custom / Mixed</option>
+            </select>
+          </div>
+        </div>
+
+        <button class="btn-generate" id="genBtn" onclick="generateParser()">
+          <div class="gen-spinner" id="genSpinner"></div>
+          <span id="genBtnText">⚡ Generate FortiSIEM Parser</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- RIGHT: OUTPUT -->
+    <div class="gen-panel">
+      <div class="gen-panel-header">
+        <div>
+          <div class="gen-panel-title">Generated Parser XML</div>
+          <div class="gen-panel-sub">FortiSIEM 1.0 compatible</div>
+        </div>
+        <button class="code-copy" id="copyGenBtn" onclick="copyGen()" style="display:none">Copy XML</button>
+      </div>
+      <div class="gen-panel-body">
+        <div class="gen-status">
+          <div class="gen-status-dot" id="statusDot"></div>
+          <span id="statusText">Select a provider, enter your API key, then paste a log…</span>
+        </div>
+
+        <div class="gen-output" id="genOutput">
+          <div class="gen-field">
+            <label class="gen-label">Detected Fields</label>
+            <div class="parsed-fields" id="detectedFields"></div>
+          </div>
+          <div class="gen-field">
+            <label class="gen-label">Field Mapping</label>
+            <table class="val-table" id="fieldTable">
+              <thead><tr><th>Raw Field</th><th>FortiSIEM Attribute</th><th>Type</th></tr></thead>
+              <tbody id="fieldTableBody"></tbody>
+            </table>
+          </div>
+          <div class="gen-field">
+            <label class="gen-label">Parser XML</label>
+            <div class="gen-xml-block">
+              <div class="gen-xml-header">
+                <span class="code-lang" id="xmlLangLabel">XML</span>
+                <div style="display:flex;gap:0.5rem;align-items:center">
+                  <span id="xmlLineCount" style="font-family:var(--mono);font-size:10px;color:var(--text-dim)"></span>
+                  <button class="code-copy" id="copyXmlBtn" onclick="copyGen()">Copy XML</button>
+                </div>
+              </div>
+              <div class="gen-xml-body" id="xmlOutput"><pre id="xmlOutputPre" style="margin:0;white-space:pre;font-family:inherit;font-size:inherit;color:inherit"></pre></div>
+            </div>
+          </div>
+        </div>
+
+        <div id="genPlaceholder" style="text-align:center; padding:4rem 1rem; color:var(--text-dim)">
+          <div style="font-size:2.5rem; margin-bottom:1rem">⚙</div>
+          <div style="font-family:var(--mono); font-size:12px; line-height:2">
+            Paste a raw log on the left<br>and click Generate<br>to build your FortiSIEM parser
+          </div>
+        </div>
+
+        <!-- RAW RESPONSE DEBUG PANEL -->
+        <div id="rawDebugPanel" style="display:none;margin-top:1rem">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:.5rem">
+            <label class="gen-label" style="margin:0">Raw API Response (debug)</label>
+            <button class="code-copy" onclick="document.getElementById('rawDebugPanel').style.display='none'">Hide</button>
+          </div>
+          <div id="rawDebugContent" style="background:#0a0b0e;border:1px solid var(--border-accent);border-radius:6px;padding:12px 14px;font-family:var(--mono);font-size:11px;color:#e06c75;line-height:1.7;white-space:pre-wrap;word-break:break-all;max-height:200px;overflow-y:auto"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-links">
+    <a href="#overview">Overview</a>
+    <a href="#top">Back to Top</a>
+    <a href="#lab">Parser Lab</a>
+  </div>
+  <div class="footer-dev">
+    Developed by <a href="https://maveera.tech/" target="_blank" rel="noopener noreferrer">Maveera</a>
+  </div>
+  <div class="footer-right">
+    <div class="footer-brand">Parser Portal</div>
+    <span class="footer-copy">Parser Learning Workspace</span>
+  </div>
+</footer>
+
+<script src="script.js"></script>
+</body>
+</html>
+
