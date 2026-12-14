@@ -22,7 +22,7 @@ export default function Dashboard() {
         {
           label: 'AI engine',
           value: s.ai.configured ? 'Connected' : 'Local only',
-          sub: s.ai.configured ? s.ai.model : 'Set OPENAI_API_KEY',
+          sub: s.ai.configured ? s.ai.model : 'Add an API key in AI Settings',
           icon: 'spark',
           tone: s.ai.configured ? 'text-emerald-600' : 'text-amber-600',
         },

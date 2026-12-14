@@ -2,7 +2,7 @@
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { useEffect, useState } from 'react';
-import { Icon } from './ui';
+import { Icon, api, SETTINGS_CHANGED } from './ui';
 
 const NAV = [
   { href: '/', label: 'Dashboard', icon: 'grid' },
@@ -18,11 +18,14 @@ export default function Sidebar() {
   const [open, setOpen] = useState(false);
   const [ai, setAi] = useState(null);
   useEffect(() => {
-    fetch('/api/settings')
-      .then((r) => r.json())
-      .then(setAi)
-      .catch(() => {});
-  }, [path]);
+    const refresh = () =>
+      api('/api/settings')
+        .then(setAi)
+        .catch(() => {});
+    refresh();
+    window.addEventListener(SETTINGS_CHANGED, refresh);
+    return () => window.removeEventListener(SETTINGS_CHANGED, refresh);
+  }, []);
   useEffect(() => setOpen(false), [path]);
   return (
     <>
@@ -70,7 +73,7 @@ export default function Sidebar() {
             {ai ? (ai.aiConfigured ? 'AI engine connected' : 'Local engine only') : 'Checking…'}
           </div>
           <div className="mt-1 text-slate-400 truncate">
-            {ai?.aiConfigured ? `Model: ${ai.model}` : 'Set OPENAI_API_KEY on the server'}
+            {ai?.aiConfigured ? `Model: ${ai.model}` : 'Add an API key in AI Settings'}
           </div>
         </div>
         <div className="px-5 pb-4 text-[10px] text-slate-500">

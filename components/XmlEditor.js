@@ -2,7 +2,8 @@
 import dynamic from 'next/dynamic';
 import { loader } from '@monaco-editor/react';
 
-if (typeof window !== 'undefined') loader.config({ paths: { vs: '/monaco/vs' } });
+if (typeof window !== 'undefined')
+  loader.config({ paths: { vs: `${process.env.NEXT_PUBLIC_BASE_PATH || ''}/monaco/vs` } });
 
 const Monaco = dynamic(() => import('@monaco-editor/react'), {
   ssr: false,

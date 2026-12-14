@@ -111,18 +111,13 @@ export function Spinner({ className = 'h-4 w-4' }) {
   );
 }
 
+// Fired after settings change so the sidebar refreshes its AI status.
+export const SETTINGS_CHANGED = 'parser-studio:settings-changed';
+
+// Pages call the app's API through this helper. It runs in the browser (see lib/api.js).
 export async function api(url, opts = {}) {
-  const res = await fetch(url, {
-    ...opts,
-    headers: { 'Content-Type': 'application/json', ...(opts.headers || {}) },
-    body: opts.body && typeof opts.body !== 'string' ? JSON.stringify(opts.body) : opts.body,
-  });
-  let data = null;
-  try {
-    data = await res.json();
-  } catch {}
-  if (!res.ok) throw new Error(data?.error?.message || `Request failed (${res.status})`);
-  return data;
+  const { handleRequest } = await import('@/lib/api.js');
+  return handleRequest(url, opts);
 }
 
 export function download(name, text, type = 'application/xml') {

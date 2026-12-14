@@ -8,7 +8,6 @@ export default function Attributes() {
   const [filter, setFilter] = useState('all');
   const [csv, setCsv] = useState('');
   const [msg, setMsg] = useState(null);
-  const [token, setToken] = useState('');
   const fileRef = useRef(null);
   const load = () =>
     api('/api/catalog?version=7.4')
@@ -17,13 +16,12 @@ export default function Attributes() {
   useEffect(() => {
     load();
   }, []);
-  const hdr = token ? { 'x-admin-token': token } : {};
   const doImport = async () => {
     try {
-      const r = await api('/api/catalog', { method: 'POST', body: { csv }, headers: hdr });
+      const r = await api('/api/catalog', { method: 'POST', body: { csv } });
       setMsg({
         tone: 'green',
-        text: `Imported ${r.imported} attributes. They are now treated as verified for this installation.`,
+        text: `Imported ${r.imported} attributes. They are now treated as verified in this browser.`,
       });
       setCsv('');
       load();
@@ -34,7 +32,7 @@ export default function Attributes() {
   const clear = async () => {
     if (!confirm('Remove imported attributes?')) return;
     try {
-      await api('/api/catalog', { method: 'DELETE', headers: hdr });
+      await api('/api/catalog', { method: 'DELETE' });
       load();
     } catch (e) {
       setMsg({ tone: 'red', text: e.message });
@@ -154,15 +152,6 @@ export default function Attributes() {
                   'Name,Display Name,Type\nsrcIpAddr,Source IP,IP\n...  (or one attribute name per line)'
                 }
               />
-              {data && (
-                <input
-                  className="input"
-                  type="password"
-                  placeholder="Admin token (only if ADMIN_TOKEN is set)"
-                  value={token}
-                  onChange={(e) => setToken(e.target.value)}
-                />
-              )}
               <div className="flex gap-2">
                 <button className="btn-primary flex-1" disabled={!csv.trim()} onClick={doImport}>
                   Import

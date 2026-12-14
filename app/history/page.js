@@ -35,7 +35,7 @@ export default function History() {
     <div>
       <PageHeader
         title="Parser History"
-        subtitle="Drafts are stored locally in SQLite with sanitized samples only"
+        subtitle="Drafts are stored in this browser with sanitized samples only"
       >
         <button className="btn-danger" onClick={delAll} disabled={!items?.length}>
           <Icon name="trash" />

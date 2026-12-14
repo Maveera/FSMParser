@@ -375,11 +375,11 @@ function Generator() {
                     <label className="label">Engine</label>
                     <select className="input" value={engine} onChange={(e) => setEngine(e.target.value)}>
                       <option value="auto">AI (OpenAI) with local engine checks</option>
-                      <option value="local">Local engine only (no data leaves the server)</option>
+                      <option value="local">Local engine only (no data leaves your browser)</option>
                     </select>
                     {settings && !settings.aiConfigured && engine === 'auto' && (
                       <p className="text-xs text-amber-700 mt-1.5">
-                        OPENAI_API_KEY is not set — the local engine will be used.
+                        No OpenAI API key in AI Settings — the local engine will be used.
                       </p>
                     )}
                   </div>
@@ -441,7 +441,7 @@ function Generator() {
                 </div>
                 <div className="p-5 space-y-2 text-sm">
                   <p className="text-xs text-slate-500 mb-2">
-                    Passwords, tokens, cookies, session IDs, JWTs and emails are always masked on the server
+                    Passwords, tokens, cookies, session IDs, JWTs and emails are always masked in your browser
                     before analysis. Placeholders keep the same shape so regexes still work.
                   </p>
                   {[

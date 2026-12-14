@@ -187,7 +187,7 @@ export default function Docs() {
             </li>
             <li>
               No invented attributes, functions or syntax — the AI can only choose catalog attributes
-              (enforced by the JSON schema and re-checked on the server).
+              (enforced by the JSON schema and re-checked by the app).
             </li>
             <li>
               Never reports a parser as FortiSIEM-validated. Only FortiSIEM Validate and Test confirm that.
