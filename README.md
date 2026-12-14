@@ -28,13 +28,13 @@ Without `OPENAI_API_KEY` the app still works. It uses the built-in local engine,
 
 ## Development
 
-| Command | What it does |
-|---|---|
-| `npm run dev` | Start the dev server on http://localhost:3000 |
-| `npm run build` / `npm start` | Production build and server |
-| `npm run lint` | ESLint (Next.js rules) |
-| `npm run format` | Format all files with Prettier |
-| `npm run format:check` | Check formatting without changing files |
+| Command                       | What it does                                  |
+| ----------------------------- | --------------------------------------------- |
+| `npm run dev`                 | Start the dev server on http://localhost:3000 |
+| `npm run build` / `npm start` | Production build and server                   |
+| `npm run lint`                | ESLint (Next.js rules)                        |
+| `npm run format`              | Format all files with Prettier                |
+| `npm run format:check`        | Check formatting without changing files       |
 
 Run `npm run lint` and `npm run format:check` before committing.
 
