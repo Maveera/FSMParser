@@ -1,7 +1,10 @@
 import './globals.css';
 import Sidebar from '@/components/Sidebar';
 
-export const metadata = { title: 'Universal FortiSIEM AI Parser Studio', description: 'Generate FortiSIEM custom parser XML from any raw log sample.' };
+export const metadata = {
+  title: 'Universal FortiSIEM AI Parser Studio',
+  description: 'Generate FortiSIEM custom parser XML from any raw log sample.',
+};
 
 export default function RootLayout({ children }) {
   return (

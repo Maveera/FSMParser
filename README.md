@@ -9,7 +9,7 @@ It does **not** call the FortiSIEM REST API and does not deploy anything. You do
 ## Quick start
 
 ```bash
-# Node.js 18.18+ (20 or 22 recommended)
+# Node.js 20+ (22 LTS recommended)
 npm install
 cp .env.example .env.local      # then put your key in OPENAI_API_KEY
 npm run build && npm start      # http://localhost:3000
@@ -18,13 +18,25 @@ npm run build && npm start      # http://localhost:3000
 
 Without `OPENAI_API_KEY` the app still works. It uses the built-in local engine, and nothing leaves the server.
 
-| Variable | Purpose |
+| Variable          | Purpose                                                                           |
+| ----------------- | --------------------------------------------------------------------------------- |
+| `OPENAI_API_KEY`  | Server-side only. Never sent to the browser.                                      |
+| `OPENAI_MODEL`    | Default model (changeable in **AI Settings**). Must support structured outputs.   |
+| `OPENAI_BASE_URL` | Optional OpenAI-compatible endpoint.                                              |
+| `DATABASE_PATH`   | SQLite file (default `./data/parser-studio.db`).                                  |
+| `ADMIN_TOKEN`     | Optional. If set, changing settings or the attribute catalog requires this token. |
+
+## Development
+
+| Command | What it does |
 |---|---|
-| `OPENAI_API_KEY` | Server-side only. Never sent to the browser. |
-| `OPENAI_MODEL` | Default model (changeable in **AI Settings**). Must support structured outputs. |
-| `OPENAI_BASE_URL` | Optional OpenAI-compatible endpoint. |
-| `DATABASE_PATH` | SQLite file (default `./data/parser-studio.db`). |
-| `ADMIN_TOKEN` | Optional. If set, changing settings or the attribute catalog requires this token. |
+| `npm run dev` | Start the dev server on http://localhost:3000 |
+| `npm run build` / `npm start` | Production build and server |
+| `npm run lint` | ESLint (Next.js rules) |
+| `npm run format` | Format all files with Prettier |
+| `npm run format:check` | Check formatting without changing files |
+
+Run `npm run lint` and `npm run format:check` before committing.
 
 ## Workflow
 
@@ -32,7 +44,7 @@ Without `OPENAI_API_KEY` the app still works. It uses the built-in local engine,
 2. **Paste or upload logs.** Add several samples from the same source, including different event types if you have them.
 3. **Review the sanitized preview.** Passwords, tokens, cookies, session IDs, JWTs and emails are masked on the server. The masks keep the same shape as the originals, so the regexes still work. You can also mask internal IPs, hostnames and usernames.
 4. **Analysis.** Detects the vendor/product, log format (Syslog, CEF, LEEF, JSON, XML, key-value, CSV, free text), syslog header, timestamp, layouts, fields and parsing hazards (embedded commas, escaped quotes, nested JSON, optional fields and more).
-5. **Attribute mapping.** Each field is labelled *Verified standard*, *Requires manual verification*, *Custom attribute* or *Unmapped*. The AI can only choose attributes from the catalog. The JSON schema enforces this and the server checks it again.
+5. **Attribute mapping.** Each field is labelled _Verified standard_, _Requires manual verification_, _Custom attribute_ or _Unmapped_. The AI can only choose attributes from the catalog. The JSON schema enforces this and the server checks it again.
 6. **Generate.** The local engine builds a draft that fits the log format. The AI improves it within the knowledge pack. If the AI version fails the automatic checks, it gets one repair attempt. If it is still worse than the local draft, the local draft is used.
 7. **Validation**, in three separate parts:
    - **Automatic checks** (no AI): XML syntax, required sections, allowed functions, catalog attributes, pattern references, regex compile, duplicates, eventType present, and whether the recognizer matches every test event.
@@ -43,18 +55,18 @@ Without `OPENAI_API_KEY` the app still works. It uses the built-in local engine,
 
 ## Parsing strategies (chosen from the real log structure)
 
-| Log structure | Extraction |
-|---|---|
-| Syslog RFC 3164 / 5424 / ISO header | Header regex → `_mon/_day/_time/_reptHost`, body → `_body` |
-| Simple `key=value` | `collectAndSetAttrByKeyValuePair` |
-| `key="value"` with separators inside quotes | One `collectFieldsByRegex` per field (quote-aware pattern, escaped `""` supported) |
-| CEF / LEEF | Header regex + extension key-value pairs; values with spaces by regex |
-| JSON (nested) | `collectAndSetAttrByJSON` with key paths (flagged for verification) |
-| CSV / delimited | `collectAndSetAttrByPos` or `…PosWithQuotes` when quoted values contain the separator |
-| XML | One regex per element / attribute |
-| Free text | Regex anchored on the fixed word in front of each value |
-| Several layouts in one input | Layout detection + `<when>` branch per layout |
-| Event ID field present | `<choose>/<when>` → one eventType per value, plus a Generic fallback |
+| Log structure                               | Extraction                                                                            |
+| ------------------------------------------- | ------------------------------------------------------------------------------------- |
+| Syslog RFC 3164 / 5424 / ISO header         | Header regex → `_mon/_day/_time/_reptHost`, body → `_body`                            |
+| Simple `key=value`                          | `collectAndSetAttrByKeyValuePair`                                                     |
+| `key="value"` with separators inside quotes | One `collectFieldsByRegex` per field (quote-aware pattern, escaped `""` supported)    |
+| CEF / LEEF                                  | Header regex + extension key-value pairs; values with spaces by regex                 |
+| JSON (nested)                               | `collectAndSetAttrByJSON` with key paths (flagged for verification)                   |
+| CSV / delimited                             | `collectAndSetAttrByPos` or `…PosWithQuotes` when quoted values contain the separator |
+| XML                                         | One regex per element / attribute                                                     |
+| Free text                                   | Regex anchored on the fixed word in front of each value                               |
+| Several layouts in one input                | Layout detection + `<when>` branch per layout                                         |
+| Event ID field present                      | `<choose>/<when>` → one eventType per value, plus a Generic fallback                  |
 
 ## Knowledge pack and official documentation
 

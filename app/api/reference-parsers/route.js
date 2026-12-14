@@ -10,4 +10,9 @@ export const POST = handle(async (req) => {
   if (!p.ok) return fail(`Not valid parser XML: ${p.error.msg}`);
   return json({ id: addReferenceParser(String(name || p.name || 'Reference parser').slice(0, 120), xml) });
 });
-export const DELETE = handle(async (req) => { const id = new URL(req.url).searchParams.get('id'); if (!id) return fail('id required'); deleteReferenceParser(id); return json({ ok: true }); });
+export const DELETE = handle(async (req) => {
+  const id = new URL(req.url).searchParams.get('id');
+  if (!id) return fail('id required');
+  deleteReferenceParser(id);
+  return json({ ok: true });
+});
